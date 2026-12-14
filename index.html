@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小店人資｜排班打卡算薪水</title>
+<meta name="claude:search" content="小店人資試用版：給小店與小公司的人資後台，可排班、看打卡出勤、簽核請假、自動算加班費與勞健保並產生薪資單。左側選單切換總覽、員工、排班、算薪水、勞檢合規與員工 LINE 打卡預覽，珊瑚橘與深藍配色、溫暖插畫。類似雲端 HR 系統、薪資計算軟體。">
+<meta name="description" content="給 1–30 人小店與小公司的人資系統：LINE 打卡、排班、請假、加班費、勞健保、薪資單，勞基法自動算好。">
+<link rel="icon" type="image/png" href="art/logo_mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="選單"><i data-lucide="menu"></i></button>
+  <div class="brand"><span class="logo" id="logo"><i data-lucide="store"></i></span><div>小店人資<small id="companyName"></small></div></div>
+  <div class="who"><span>老闆</span><span class="avatar">闆</span></div>
+</header>
+<div class="layout">
+  <nav id="nav"></nav>
+  <main id="view"></main>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-box"><div id="modalBody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="app/vendor/lucide.min.js"></script>
+<script type="module" src="app/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小店人資・員工打卡</title>
+<link rel="icon" type="image/png" href="art/logo_mark.png">
+<style>
+:root{--coral:#EF6A3E;--navy:#1E2B45;--bg:#F7F6F3;--sub:#5F6B7E;--line:#E7E4DE;--green:#2E9E6B;--yellow:#F4B740}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color-scheme:light}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 6px}
+header small{display:block;color:var(--sub);font-size:13px}header b{font-size:20px}
+header select{max-width:45%}
+main{padding:8px 14px 96px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(30,43,69,.06)}
+.card h3{margin:0 0 10px;font-size:18px}
+.center{text-align:center;padding:40px 10px;color:var(--sub)}
+.punch-card{text-align:center;padding:26px 18px}
+.clock{font-size:56px;font-weight:700;letter-spacing:1px;line-height:1.1}
+.sub{color:var(--sub);font-size:14px;margin-top:4px}
+.punch{width:190px;height:190px;border-radius:50%;border:0;margin:22px auto 10px;display:grid;place-items:center;background:var(--coral);color:#fff;font-size:24px;font-weight:700;box-shadow:0 0 0 14px #FDE3D8;cursor:pointer}
+.punch.out{background:var(--navy);box-shadow:0 0 0 14px #DDE3EC}
+.punch:disabled{opacity:.7}
+.ok{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--green);margin-bottom:6px}.ok img{width:120px}
+.row2{display:flex;justify-content:space-between;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:inherit;color:inherit;cursor:pointer}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:600}
+.btn.big{width:100%;padding:14px;font-size:18px}.btn.sm{padding:4px 10px;font-size:13px}
+.btn:disabled{opacity:.6}
+input,select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit;width:100%}
+.form{display:grid;gap:12px}.form label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+.bind{text-align:center;margin:30px 14px}.bind img{width:200px;max-width:70%}.bind input{text-align:center;font-size:28px;letter-spacing:6px;margin:12px 0;text-transform:uppercase}
+.err{color:#C0392B;min-height:1.4em}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:14px 4px;font:inherit;font-size:14px;color:var(--sub)}
+.tabs button.on{color:var(--coral);font-weight:700}
+.sched{display:grid;grid-template-columns:64px 1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sched .d small{display:block;color:var(--sub);font-size:12px}.sched .a{color:var(--sub);font-size:13px}
+.sched.today{background:#FDE3D8;border-radius:10px;padding:9px 8px}
+.lrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.lrow span:first-child{flex:1}
+.st{font-size:13px;padding:2px 8px;border-radius:99px;background:#EEE}.st.approved{background:#E7F5EE;color:var(--green)}.st.pending{background:#FFF4DC;color:#9A6B00}.st.rejected{background:#FDECEA;color:#C0392B}
+.slip-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#FDE3D8;margin:-18px -18px 12px;padding:16px 18px;border-radius:18px 18px 0 0}
+.slip-head h3{margin:0}.slip-head small{color:var(--sub)}.slip-head select{width:auto}
+.net{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px}.net b{font-size:24px}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:7px 0;border-bottom:1px solid var(--line)}.num{text-align:right}
+h4{margin:16px 0 4px;color:var(--sub);font-size:14px}
+.empty-art{width:180px}
+td small.tr{display:block;color:var(--sub);font-size:12px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:99px;max-width:90%;text-align:center;z-index:9}
+.toast.bad{background:#C0392B}.toast.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast hidden"></div>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script type="module" src="app/staff.js"></script>
+</body>
+</html>
